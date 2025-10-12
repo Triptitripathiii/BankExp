@@ -11,6 +11,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import PrimaryButton from '../components/PrimaryButton';
 
 type RootStackParamList = {
   Welcome: undefined;
@@ -50,15 +51,11 @@ const Welcome = () => {
         </View>
 
         <View style={styles.bottomContainer}>
-          <TouchableOpacity
-            style={styles.signInButton}
-            onPress={() => navigation.navigate('Login')}
-            activeOpacity={0.9}
-          >
-            <Text style={styles.signInText}>SIGN IN</Text>
-          </TouchableOpacity>
+                <PrimaryButton
+  title="SIGN IN"
+  onPress={() => navigation.navigate('Login')}
+/>
 
-          {/* Sign Up Prompt */}
           <View style={styles.signUpPrompt}>
             <Text style={styles.signUpPromptText}>Don't have an account? </Text>
             <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>

@@ -14,20 +14,40 @@ import LinearGradient from 'react-native-linear-gradient';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import ReactNativeBiometrics from 'react-native-biometrics';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
 
 const { width, height } = Dimensions.get('window');
 
-const DoubleSecurity = () => {
+// ✅ Define all routes available in your App.tsx
+type RootStackParamList = {
+  Welcome: undefined;
+  Login: undefined;
+  SignUp: undefined;
+  SetPin: undefined;
+  Dashboard: undefined;
+  Doublesecurity: undefined;
+};
+
+const Doublesecurity = () => {
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const [mode, setMode] = useState<'menu' | 'pin' | 'password'>('menu');
   const [pin, setPin] = useState('');
   const [password, setPassword] = useState('');
+
+  // ✅ Safe navigation to Dashboard
+  const goToDashboard = () => {
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'Dashboard' }],
+    });
+  };
 
   // 🔹 Handle Biometric
   const handleBiometric = async () => {
     const rnBiometrics = new ReactNativeBiometrics();
 
     try {
-      const { available, biometryType } = await rnBiometrics.isSensorAvailable();
+      const { available } = await rnBiometrics.isSensorAvailable();
 
       if (!available) {
         Alert.alert('Error', 'Biometrics not available on this device.');
@@ -38,7 +58,7 @@ const DoubleSecurity = () => {
         .simplePrompt({ promptMessage: 'Confirm fingerprint' })
         .then(result => {
           if (result.success) {
-            Alert.alert('Success', 'Biometric authentication successful!');
+            goToDashboard(); // ✅ Navigate when success
           } else {
             Alert.alert('Cancelled', 'User cancelled biometric prompt');
           }
@@ -54,7 +74,7 @@ const DoubleSecurity = () => {
   // 🔹 Handle PIN
   const handlePinSubmit = () => {
     if (pin.length === 4) {
-      Alert.alert('Success', `PIN Entered: ${pin}`);
+      goToDashboard(); // ✅ Navigate when PIN correct
     } else {
       Alert.alert('Error', 'Please enter 4 digits');
     }
@@ -63,7 +83,7 @@ const DoubleSecurity = () => {
   // 🔹 Handle Password
   const handlePasswordSubmit = () => {
     if (password.trim()) {
-      Alert.alert('Success', `Password Entered: ${password}`);
+      goToDashboard(); // ✅ Navigate when Password entered
     } else {
       Alert.alert('Error', 'Enter password');
     }
@@ -72,6 +92,12 @@ const DoubleSecurity = () => {
   return (
     <LinearGradient colors={['#1e3c72', '#2a5298']} style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+         <TouchableOpacity
+                  style={styles.backIcon}
+                  onPress={() => navigation.goBack()}
+                >
+                  <Ionicons name="arrow-back-circle" size={28} color="#fff" />
+                </TouchableOpacity>
         <View style={styles.inner}>
           {/* Header Image */}
           <Image
@@ -122,7 +148,7 @@ const DoubleSecurity = () => {
                 secureTextEntry
                 value={pin}
                 onChangeText={setPin}
-                placeholder="••••"
+                placeholder="Enter ...."
                 placeholderTextColor="#ccc"
               />
               <TouchableOpacity style={styles.submitBtn} onPress={handlePinSubmit}>
@@ -147,25 +173,13 @@ const DoubleSecurity = () => {
               </TouchableOpacity>
             </View>
           )}
-
-          {/* Forgot PIN */}
-          <TouchableOpacity style={styles.forgotContainer}>
-            <Text style={styles.forgotText}>Forgot Login PIN?</Text>
-          </TouchableOpacity>
-
-          {/* Back to Menu */}
-          {mode !== 'menu' && (
-            <TouchableOpacity onPress={() => setMode('menu')}>
-              <Text style={styles.backText}>⬅ Back</Text>
-            </TouchableOpacity>
-          )}
         </View>
       </SafeAreaView>
     </LinearGradient>
   );
 };
 
-export default DoubleSecurity;
+export default Doublesecurity;
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
@@ -208,6 +222,13 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: 'center',
     width: '100%',
+  },
+   backIcon: {
+    position: 'absolute',
+    top: 30,
+    left: 16,
+    zIndex: 10,
+    padding: 8,
   },
   submitText: { color: '#1e3c72', fontSize: 16, fontWeight: '700' },
   forgotContainer: { marginTop: 20 },

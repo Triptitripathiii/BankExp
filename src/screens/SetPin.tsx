@@ -19,6 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 // import MaterialIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import PrimaryButton from '../components/PrimaryButton';
 
 type RootStackParamList = {
   Welcome: undefined;
@@ -111,13 +112,17 @@ const SetPin = () => {
                 secureTextEntry
               />
 
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={styles.submitButton}
                 onPress={handleSetPin}
                 activeOpacity={0.8}
               >
                 <Text style={styles.submitButtonText}>SET PIN</Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
+                   <PrimaryButton
+  title="SET PIN"
+  onPress={handleSetPin}
+/>
             </View>
           </KeyboardAvoidingView>
         </TouchableWithoutFeedback>

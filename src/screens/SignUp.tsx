@@ -18,6 +18,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import PrimaryButton from '../components/PrimaryButton';
 
 type RootStackParamList = {
   Welcome: undefined;
@@ -184,13 +185,17 @@ const SignUp = () => {
                 </TouchableOpacity>
               </View>
 
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={styles.submitButton}
                 onPress={handleSubmit}
                 activeOpacity={0.8}
               >
                 <Text style={styles.submitButtonText}>SUBMIT</Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
+                   <PrimaryButton
+  title="SUBMIT"
+  onPress={handleSubmit}
+/>
 
               <View style={styles.bottomPrompt}>
                 <Text style={styles.promptText}>Already have an account? </Text>
@@ -244,6 +249,12 @@ const SignUp = () => {
             >
               <Text style={styles.verifyButtonText}>VERIFY</Text>
             </TouchableOpacity>
+
+                 {/* <PrimaryButton
+                //  style={styles.verifyButton}
+  title="VERIFY"
+  onPress={handleVerify}
+/> */}
           </LinearGradient>
         </View>
       </Modal>

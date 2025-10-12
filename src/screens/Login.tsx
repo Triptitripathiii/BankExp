@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Alert,
 } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
@@ -17,11 +18,13 @@ import LinearGradient from 'react-native-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import PrimaryButton from '../components/PrimaryButton';
 
 type RootStackParamList = {
   Welcome: undefined;
   Login: undefined;
   SignUp: undefined;
+  Doublesecurity: undefined;
 };
 
 type LoginScreenNavigationProp = NativeStackNavigationProp<
@@ -36,6 +39,15 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
+
+  // --- Validate & Navigate Function ---
+  const handleSignIn = () => {
+    if (!email.trim() || !password.trim()) {
+      Alert.alert('Missing Information', 'Please Fill All Feilds.');
+      return;
+    }
+    navigation.navigate('Doublesecurity');
+  };
 
   return (
     <LinearGradient colors={['#1e3c72', '#2a5298']} style={styles.container}>
@@ -103,15 +115,8 @@ const Login = () => {
                 </TouchableOpacity>
               </View>
 
-              <TouchableOpacity
-                style={styles.signInButton}
-                onPress={() => {
-                  // handle login logic
-                }}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.signInButtonText}>SIGN IN</Text>
-              </TouchableOpacity>
+              {/* Sign In Button */}
+              <PrimaryButton title="SIGN IN" onPress={handleSignIn} />
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
@@ -187,18 +192,5 @@ const styles = StyleSheet.create({
   },
   eyeIcon: {
     paddingHorizontal: 6,
-  },
-  signInButton: {
-    backgroundColor: '#82B1FF',
-    paddingVertical: 16,
-    borderRadius: 30,
-    alignItems: 'center',
-    marginTop: 8,
-    marginBottom: 16,
-  },
-  signInButtonText: {
-    color: '#1e3c72',
-    fontSize: 18,
-    fontWeight: '700',
   },
 });
